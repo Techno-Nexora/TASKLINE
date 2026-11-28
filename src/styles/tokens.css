@@ -1,0 +1,128 @@
+/*
+ * Taskline design tokens — the same values as the style guide on the design canvas.
+ * One brand gradient, one fixed colour per task status, light and dark themes.
+ * Every text colour pairing passes WCAG AA.
+ */
+:root {
+  --grad: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #a21caf 100%);
+  --violet: #7c3aed;
+  --indigo: #4f46e5;
+
+  --bg: #f7f8fc;
+  --bg-image:
+    radial-gradient(900px 500px at 0% -10%, #eef0ff 0%, rgb(238 240 255 / 0) 60%),
+    radial-gradient(800px 480px at 100% 0%, #f6edff 0%, rgb(246 237 255 / 0) 55%);
+  --surface: #ffffff;
+  --surface-2: #f7f8fc;
+  --surface-3: #f1f5f9;
+  --border: #e4e7f0;
+  --border-strong: #c7cbe0;
+  --ink: #0f172a;
+  --muted: #475569;
+  --subtle: #64748b;
+  --bar: rgb(255 255 255 / 0.85);
+  --nav-active: #ffffff;
+  --nav-shadow: 0 4px 14px rgb(15 23 42 / 0.08);
+  --hover: #eef0ff;
+  --badge-bg: #eef0ff;
+  --badge-fg: #3730a3;
+  --ring: #ede9fe;
+  --link: #3730a3;
+  --shadow-row: 0 1px 2px rgb(15 23 42 / 0.04);
+  --shadow-row-hover: 0 10px 28px rgb(79 70 229 / 0.14);
+  --shadow-card: 0 8px 24px rgb(15 23 42 / 0.06);
+  --shadow-pop: 0 24px 60px rgb(30 27 75 / 0.3);
+  --danger: #c2410c;
+  --danger-bg: #fff1ea;
+  --danger-border: #f3c9b3;
+  --danger-ink: #9a3412;
+  --danger-ink-2: #7c2d12;
+  --toast: #1e1b4b;
+  --toast-action: #c4b5fd;
+  --scrim: rgb(30 27 75 / 0.5);
+  --mark-bg: #f3eeff;
+  --mark-fg: #5b21b6;
+
+  /* Status colours: dot, pill background, pill text */
+  --overdue: #c2410c;
+  --overdue-bg: #fff1ea;
+  --overdue-fg: #9a3412;
+  --today: #4f46e5;
+  --today-bg: #eef0ff;
+  --today-fg: #3730a3;
+  --upcoming: #7c3aed;
+  --upcoming-bg: #f3eeff;
+  --upcoming-fg: #5b21b6;
+  --nodate: #94a3b8;
+  --nodate-bg: #f1f5f9;
+  --nodate-fg: #475569;
+  --done: #64748b;
+  --done-bg: #f1f5f9;
+  --done-fg: #475569;
+
+  --font-body: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-head: 'Plus Jakarta Sans', 'Inter Variable', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --r-sm: 10px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0b0b1a;
+  --bg-image:
+    radial-gradient(900px 500px at 0% -10%, rgb(79 70 229 / 0.28) 0%, rgb(79 70 229 / 0) 60%),
+    radial-gradient(800px 480px at 100% 0%, rgb(162 28 175 / 0.22) 0%, rgb(162 28 175 / 0) 55%);
+  --surface: #151530;
+  --surface-2: #10102a;
+  --surface-3: #1c1c3d;
+  --border: #2a2a4d;
+  --border-strong: #3d3d66;
+  --ink: #f1f5f9;
+  --muted: #b4bcd0;
+  --subtle: #8b93ab;
+  --bar: rgb(11 11 26 / 0.8);
+  --nav-active: #1c1c3d;
+  --nav-shadow: 0 4px 14px rgb(0 0 0 / 0.35);
+  --hover: #1f1f45;
+  --badge-bg: #23235a;
+  --badge-fg: #c7d2fe;
+  --ring: #2e1f5e;
+  --link: #c7d2fe;
+  --shadow-row: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-row-hover: 0 10px 28px rgb(0 0 0 / 0.45);
+  --shadow-card: 0 8px 24px rgb(0 0 0 / 0.35);
+  --shadow-pop: 0 24px 60px rgb(0 0 0 / 0.55);
+  --danger: #fb923c;
+  --danger-bg: #3a1e1a;
+  --danger-border: #5a2e22;
+  --danger-ink: #fdba74;
+  --danger-ink-2: #fed7aa;
+  --toast: #2a2a5a;
+  --scrim: rgb(0 0 0 / 0.6);
+  --mark-bg: #2e1f5e;
+  --mark-fg: #ddd6fe;
+
+  --overdue: #fb923c;
+  --overdue-bg: #3a1e1a;
+  --overdue-fg: #fdba74;
+  --today: #818cf8;
+  --today-bg: #23235a;
+  --today-fg: #c7d2fe;
+  --upcoming: #a78bfa;
+  --upcoming-bg: #2e1f5e;
+  --upcoming-fg: #ddd6fe;
+  --nodate: #64748b;
+  --nodate-bg: #1f2437;
+  --nodate-fg: #cbd5e1;
+  --done: #64748b;
+  --done-bg: #1f2437;
+  --done-fg: #cbd5e1;
+
+  color-scheme: dark;
+}
