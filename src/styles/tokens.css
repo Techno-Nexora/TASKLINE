@@ -21,6 +21,7 @@
   --muted: #475569;
   --subtle: #64748b;
   --bar: rgb(255 255 255 / 0.85);
+  --side: rgb(255 255 255 / 0.7);
   --nav-active: #ffffff;
   --nav-shadow: 0 4px 14px rgb(15 23 42 / 0.08);
   --hover: #eef0ff;
@@ -87,6 +88,7 @@
   --muted: #b4bcd0;
   --subtle: #8b93ab;
   --bar: rgb(11 11 26 / 0.8);
+  --side: rgb(16 16 38 / 0.75);
   --nav-active: #1c1c3d;
   --nav-shadow: 0 4px 14px rgb(0 0 0 / 0.35);
   --hover: #1f1f45;

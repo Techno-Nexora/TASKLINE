@@ -6,12 +6,13 @@ import { buildSections, countByView, progress, statusOf, VIEW_LABEL } from './st
 import { useToday } from './hooks/useToday'
 import { useTheme } from './hooks/useTheme'
 import { PHONE_QUERY, useMediaQuery } from './hooks/useMediaQuery'
-import { longDate } from './lib/dateUtils'
+import { greeting, longDate } from './lib/dateUtils'
 import { downloadBackup, parseBackup } from './storage/backup'
-import { AppBar, Hero, MobileHeader } from './components/Header'
-import { FilterChips, FilterNav } from './components/Filters'
+import { MobileHeader } from './components/Header'
+import { FilterChips } from './components/Filters'
+import { Overview, Sidebar, TopBar } from './components/Shell'
 import { AddTaskForm } from './components/AddTaskForm'
-import { Toolbar } from './components/Toolbar'
+import { SearchBox, SortSelect } from './components/Toolbar'
 import { TaskSections } from './components/TaskSections'
 import { StorageBanner, UndoToast, type StorageProblem } from './components/Notices'
 import { ActionSheet, TaskSheet } from './components/Sheets'
@@ -219,35 +220,45 @@ export default function App({ repo }: { repo: TaskRepository }) {
           </div>
         </>
       ) : (
-        <>
-          <AppBar
-            saved={api.saved}
-            theme={theme.resolved}
-            onToggleTheme={() => theme.setPref(theme.resolved === 'dark' ? 'light' : 'dark')}
-            onShortcuts={() => setShortcutsOpen(true)}
-            onSettings={() => setSettingsOpen(true)}
-          />
-          <div className="layout">
-            <FilterNav view={view} counts={counts} onChange={changeView} />
+        <div className="shell">
+          <Sidebar view={view} counts={counts} saved={api.saved} onChange={changeView} onNew={startNew} />
+          <div className="workspace">
+            <TopBar
+              date={longDate(today)}
+              title={title}
+              search={<SearchBox ref={searchRef} query={query} onQuery={setQuery} />}
+              theme={theme.resolved}
+              onToggleTheme={() => theme.setPref(theme.resolved === 'dark' ? 'light' : 'dark')}
+              onShortcuts={() => setShortcutsOpen(true)}
+              onSettings={() => setSettingsOpen(true)}
+            />
             <main id="tasks" className="main" tabIndex={-1}>
               {banner}
-              <Hero date={longDate(today)} title={title} summary={summary} done={prog.done} total={prog.total} percent={prog.percent} />
+              <Overview greeting={greeting()} summary={summary} done={prog.done} total={prog.total} percent={prog.percent} counts={counts} view={view} onChange={changeView} />
               <AddTaskForm ref={addRef} onAdd={api.add} />
-              {tasks.length > 0 && <Toolbar ref={searchRef} query={query} sort={sort} onQuery={setQuery} onSort={setSort} />}
-              {query.trim() && resultCount > 0 && (
-                <p className="results-note" role="status">
-                  {resultCount} {resultCount === 1 ? 'task matches' : 'tasks match'} “{query.trim()}” ·{' '}
-                  <button type="button" className="btn btn--link" style={{ minHeight: 0, padding: 0 }} onClick={() => setQuery('')}>
-                    Clear search
-                  </button>
-                </p>
+              {tasks.length > 0 && (
+                <div className="listbar">
+                  {query.trim() && resultCount > 0 ? (
+                    <p className="results-note" role="status">
+                      {resultCount} {resultCount === 1 ? 'task matches' : 'tasks match'} “{query.trim()}” ·{' '}
+                      <button type="button" className="btn btn--link btn--inline" onClick={() => setQuery('')}>
+                        Clear search
+                      </button>
+                    </p>
+                  ) : (
+                    <p className="listbar__count">
+                      Showing {resultCount} {resultCount === 1 ? 'task' : 'tasks'}
+                    </p>
+                  )}
+                  <SortSelect sort={sort} onSort={setSort} />
+                </div>
               )}
               {overdueCallout}
               {list}
               {firstRunTips}
             </main>
           </div>
-        </>
+        </div>
       )}
       </div>
 

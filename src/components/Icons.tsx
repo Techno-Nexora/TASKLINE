@@ -142,3 +142,15 @@ export function Logo({ size = 30, onGradient = false }: { size?: number; onGradi
     </svg>
   )
 }
+export const ClockIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3 2" />
+  </Icon>
+)
+export const LockIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="4" y="10" width="16" height="11" rx="2.5" />
+    <path d="M8 10V7a4 4 0 018 0v3" />
+  </Icon>
+)

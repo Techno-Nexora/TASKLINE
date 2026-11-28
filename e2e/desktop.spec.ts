@@ -140,3 +140,21 @@ test('opens with no connection after the first visit', async ({ page, context })
   await expect(page.getByText('Works offline')).toBeVisible()
   await context.setOffline(false)
 })
+
+test('sidebar New task, status cards and no sideways scrolling at any width', async ({ page }) => {
+  await page.getByRole('button', { name: 'New task' }).click()
+  await expect(page.getByLabel('Task title')).toBeFocused()
+  await addTask(page, 'Card check')
+
+  await page.getByRole('button', { name: /^Due today/ }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible()
+  await page.locator('.stat[data-status="done"]').click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Completed' })).toBeVisible()
+
+  for (const width of [1920, 1440, 1280, 1024, 900, 820, 768, 600, 430, 390, 360]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.waitForTimeout(150)
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    expect(overflow, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(0)
+  }
+})
